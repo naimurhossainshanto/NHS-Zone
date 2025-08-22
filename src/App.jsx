@@ -1,0 +1,38 @@
+import React, { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ReactLenis } from "lenis/react";
+import Hero from "./components/Hero";
+import About from "./components/About";
+import Navbar from "./components/Navbar";
+import Feature from "./components/Feature";
+import Footer from "./components/Footer";
+
+
+function App() {
+  const lenisRef = useRef();
+
+  useEffect(() => {
+    function update(time) {
+      lenisRef.current?.lenis?.raf(time * 1000);
+    }
+
+    gsap.ticker.add(update);
+
+    return () => gsap.ticker.remove(update);
+  }, []);
+
+  return (
+    <ReactLenis root options={{ autoRaf: false }} ref={lenisRef}>
+      <main className="relative min-h-screen w-screen overflow-x-hidden ">
+        <Navbar/>
+           <Hero/>
+          <About/>
+          <Feature/>
+          <Footer/>
+      </main>
+    </ReactLenis>
+  );
+}
+
+export default App;
+
